@@ -19,7 +19,12 @@ export default function Hero() {
       <div className="container hero-content">
         <span className="label">Ciência Aplicada ao Treinamento</span>
         <h1>
-          Performance. Estética. <span className="gold">Longevidade.</span>
+          <span className="line">
+            <span>Performance. Estética.</span>{" "}
+          </span>
+          <span className="line">
+            <span className="gold">Longevidade.</span>
+          </span>
         </h1>
         <p className="lead">
           A Experiência BFORM foi criada para pessoas com rotina corrida que desejam resultados

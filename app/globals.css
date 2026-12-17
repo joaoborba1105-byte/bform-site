@@ -22,7 +22,8 @@
   --gutter: 20px;
   --band: 72px;
   --tap: 44px;
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --slow: 1.1s;
   --header-h: 72px;
 }
 
@@ -981,11 +982,160 @@ h3 {
   color: var(--gold);
 }
 
-/* ============ ANIMAÇÃO DE ENTRADA ============ */
+/* =====================================================================
+   MOVIMENTO
+   Poucos efeitos, lentos e suaves. Tudo some com "reduzir movimento".
+   ===================================================================== */
+
+/* ---- Barra de progresso fixa ---- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ---- Entrada do hero ---- */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+  to {
+    opacity: 0.22;
+    transform: scale(1);
+  }
+}
+
+.hero-media {
+  animation: settle 3.2s var(--ease) both;
+}
+
+.hero h1 .line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hero h1 .line > span {
+  display: block;
+  animation: rise 1.3s var(--ease) both;
+}
+
+.hero h1 .line:nth-child(1) > span {
+  animation-delay: 0.25s;
+}
+
+.hero h1 .line:nth-child(2) > span {
+  animation-delay: 0.42s;
+}
+
+.hero .label {
+  animation: fade-up 1s var(--ease) 0.1s both;
+}
+
+.hero .lead {
+  animation: fade-up 1s var(--ease) 0.75s both;
+}
+
+.hero .actions {
+  animation: fade-up 1s var(--ease) 0.9s both;
+}
+
+.hero-foot {
+  animation: fade-up 1s var(--ease) 1.1s both;
+}
+
+.site-header {
+  animation: fade-up 1s var(--ease) 0.05s both;
+}
+
+/* ---- Topo encolhe ao rolar ---- */
+.brand img {
+  transition: height 0.5s var(--ease);
+}
+
+@media (min-width: 1024px) {
+  .header-top {
+    transition: min-height 0.5s var(--ease);
+  }
+
+  .site-header.solid .header-top {
+    min-height: 60px;
+  }
+
+  .site-header.solid .brand img {
+    height: 34px;
+  }
+}
+
+/* ---- Menu: traço dourado que nasce do centro ---- */
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 10px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.5s var(--ease);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-links .nav-links-cta a::after {
+  display: none;
+}
+
+/* ---- Filetes se desenham do centro ---- */
+.divider {
+  transform: scaleX(0);
+  transition: transform 1.6s var(--ease);
+}
+
+.divider.in {
+  transform: scaleX(1);
+}
+
+/* ---- Revelação das seções ---- */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transform: translateY(28px);
+  transition: opacity var(--slow) var(--ease), transform var(--slow) var(--ease),
+    border-color 0.6s var(--ease), box-shadow 0.6s var(--ease);
 }
 
 .reveal.in {
@@ -993,14 +1143,160 @@ h3 {
   transform: none;
 }
 
+/* Cascata nos grupos de itens */
+.grid-3 > .reveal:nth-child(2),
+.pillars-grid > .reveal:nth-child(2),
+.steps > .reveal:nth-child(2),
+.audience-list > .reveal:nth-child(2) {
+  transition-delay: 0.1s;
+}
+
+.grid-3 > .reveal:nth-child(3),
+.pillars-grid > .reveal:nth-child(3),
+.steps > .reveal:nth-child(3),
+.audience-list > .reveal:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+.pillars-grid > .reveal:nth-child(4),
+.steps > .reveal:nth-child(4),
+.audience-list > .reveal:nth-child(4) {
+  transition-delay: 0.3s;
+}
+
+.pillars-grid > .reveal:nth-child(5),
+.steps > .reveal:nth-child(5) {
+  transition-delay: 0.4s;
+}
+
+/* Depois de aparecer, o hover não herda o atraso */
+.reveal.in:hover {
+  transition-delay: 0s;
+}
+
+/* ---- Foto do coach: cortina de baixo para cima ---- */
+.split-media .split-media-inner {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.6s var(--ease) 0.15s;
+}
+
+.split-media.in .split-media-inner {
+  clip-path: inset(0 0 0 0);
+}
+
+.split-media img {
+  transform: scale(1.12);
+  transition: transform 2.4s var(--ease) 0.15s !important;
+}
+
+.split-media.in img {
+  transform: scale(1);
+}
+
+/* ---- Cards ---- */
+.card {
+  position: relative;
+}
+
+.card-rule {
+  transition: width 0.6s var(--ease);
+}
+
+.card.reveal.in {
+  transition: opacity var(--slow) var(--ease), transform 0.6s var(--ease),
+    border-color 0.6s var(--ease), box-shadow 0.6s var(--ease);
+}
+
+@media (hover: hover) {
+  .card.reveal.in:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    box-shadow: 0 30px 60px -36px var(--gold-line);
+  }
+
+  .card:hover .card-rule {
+    width: 56px;
+  }
+}
+
+/* ---- Botões ---- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (min-width: 1024px) {
+  .btn.header-cta {
+    position: absolute;
+  }
+}
+
+/* Secundário: o dourado preenche da esquerda para a direita */
+.btn-secondary {
+  background: linear-gradient(var(--gold), var(--gold)) no-repeat left center / 0% 100%;
+  transition: background-size 0.6s var(--ease), color 0.45s var(--ease);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(var(--gold), var(--gold)) no-repeat left center / 100% 100%;
+  color: var(--bg);
+}
+
+/* Primário: um brilho discreto atravessa o botão */
+.btn-primary:hover {
+  opacity: 1;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, var(--white) 50%, transparent 70%);
+  opacity: 0.28;
+  transform: translateX(-120%);
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.9s var(--ease);
+}
+
+/* ---- Perguntas frequentes ---- */
+.faq-q {
+  transition: color 0.4s var(--ease);
+}
+
+.faq-q:hover {
+  color: var(--gold);
+}
+
+/* ---- Reduzir movimento ---- */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .reveal {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal,
+  .divider,
+  .split-media img {
     opacity: 1;
     transform: none;
-    transition: none;
+  }
+
+  .split-media .split-media-inner {
+    clip-path: none;
+  }
+
+  .scroll-progress {
+    display: none;
   }
 }

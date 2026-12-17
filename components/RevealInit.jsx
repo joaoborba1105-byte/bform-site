@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 export default function RevealInit() {
   useEffect(() => {
-    const revealEls = document.querySelectorAll(".reveal");
+    const revealEls = document.querySelectorAll(".reveal, .divider");
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
