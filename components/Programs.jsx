@@ -1,7 +1,6 @@
 const WHATSAPP_URL = "https://wa.me/5561992261209";
 
 // Modalidades de atendimento já citadas no site (FAQ e rodapé).
-// Textos entre colchetes são placeholders: substitua pelo conteúdo real.
 const PROGRAMS = [
   {
     tag: "Modalidade 01",
@@ -12,7 +11,7 @@ const PROGRAMS = [
   {
     tag: "Modalidade 02",
     name: "Online",
-    text: "[Descrição curta do acompanhamento online]"
+    text: "Treino individual no app, com acompanhamento semanal e ajustes de acordo com a sua evolução."
   },
   {
     tag: "Modalidade 03",
