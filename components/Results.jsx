@@ -33,8 +33,10 @@ export default function Results() {
           {RESULTS.map((r) => (
             <div className="card reveal" key={r.ctx}>
               <div className="metric">
-                {r.metric}
-                <span>{r.unit}</span>
+                <span className="count" data-count={r.metric}>
+                  {r.metric}
+                </span>
+                <span className="unit">{r.unit}</span>
               </div>
               <span className="ctx">{r.ctx}</span>
               <span className="card-rule" aria-hidden="true" />

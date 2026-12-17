@@ -39,7 +39,17 @@ export default function Science() {
           <ul className="stats">
             {STATS.map((stat) => (
               <li key={stat.label}>
-                <span className="num">{stat.num}</span>
+                <span className="num">
+                  {stat.num.split(/(\d+)/).map((part, i) =>
+                    /^\d+$/.test(part) ? (
+                      <span key={i} data-count={part}>
+                        {part}
+                      </span>
+                    ) : (
+                      part
+                    )
+                  )}
+                </span>
                 <span className="txt">{stat.label}</span>
               </li>
             ))}

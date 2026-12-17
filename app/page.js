@@ -14,12 +14,16 @@ import CTAFinal from "@/components/CTAFinal";
 import Footer from "@/components/Footer";
 import RevealInit from "@/components/RevealInit";
 import ScrollProgress from "@/components/ScrollProgress";
+import SmoothScroll from "@/components/SmoothScroll";
+import Intro from "@/components/Intro";
 
 const Divider = () => <hr className="divider" />;
 
 export default function Home() {
   return (
     <>
+      <Intro />
+      <SmoothScroll />
       <ScrollProgress />
       <Header />
       <main>

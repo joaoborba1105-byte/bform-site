@@ -4,6 +4,7 @@ import "./globals.css";
 const display = Playfair_Display({
   subsets: ["latin"],
   weight: ["500"],
+  style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap"
 });
@@ -14,6 +15,9 @@ const body = Inter({
   variable: "--font-body",
   display: "swap"
 });
+
+// Mostra a abertura do logo só na primeira visita da sessão (e nunca com "reduzir movimento").
+const INTRO_SCRIPT = `try{if(!sessionStorage.getItem("bf-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-play");sessionStorage.setItem("bf-intro","1")}}catch(e){}`;
 
 export const metadata = {
   metadataBase: new URL("https://bform.com.br"),
@@ -52,7 +56,10 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
+    <html lang="pt-BR" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+      </head>
       <body>
         {children}
       </body>
