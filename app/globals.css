@@ -753,8 +753,8 @@ h3 {
 
 .testimonial blockquote {
   font-family: var(--serif);
-  font-size: 19px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.6;
   color: var(--white);
 }
 
