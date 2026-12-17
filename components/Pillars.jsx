@@ -1,26 +1,26 @@
 const PILLARS = [
   {
-    code: "CIÊNCIA",
+    code: "Ciência",
     title: "Ciência Aplicada",
     text: "Treinamento fundamentado em evidências científicas, com atualização constante do protocolo."
   },
   {
-    code: "PROGRESSÃO",
+    code: "Progressão",
     title: "Progressão Estruturada",
     text: "Planejamento inteligente construído sobre sobrecarga progressiva mensurável."
   },
   {
-    code: "INDIVIDUAL",
+    code: "Individual",
     title: "Atendimento Individualizado",
     text: "Cada aluno possui objetivos, limitações e rotina únicos — o plano parte disso."
   },
   {
-    code: "PRESENÇA",
+    code: "Presença",
     title: "Acompanhamento Próximo",
     text: "Suporte contínuo e ajustes frequentes ao longo de toda a jornada."
   },
   {
-    code: "TEMPO",
+    code: "Tempo",
     title: "Eficiência de Tempo",
     text: "Treinos objetivos, desenhados para entregar mais resultado em menos tempo."
   }
@@ -28,21 +28,24 @@ const PILLARS = [
 
 export default function Pillars() {
   return (
-    <section className="pillars">
-      <div className="container reveal" style={{ paddingTop: 70 }}>
-        <div className="section-head" style={{ marginBottom: 0 }}>
-          <div className="eyebrow">Pilares</div>
-          <h2>Cinco princípios sustentam cada decisão de treino.</h2>
+    <section className="band pillars">
+      <div className="container">
+        <div className="band-head reveal">
+          <span className="label">Pilares</span>
+          <h2 className="title">
+            Cinco princípios <span className="gold">sustentam cada decisão de treino.</span>
+          </h2>
         </div>
-      </div>
-      <div className="pillars-grid" style={{ marginTop: 60 }}>
-        {PILLARS.map((pillar) => (
-          <div className="pillar reveal" key={pillar.code}>
-            <span className="code">{pillar.code}</span>
-            <h3>{pillar.title}</h3>
-            <p>{pillar.text}</p>
-          </div>
-        ))}
+        <div className="pillars-grid band-body">
+          {PILLARS.map((pillar) => (
+            <div className="card reveal" key={pillar.code}>
+              <span className="label">{pillar.code}</span>
+              <span className="card-rule" aria-hidden="true" />
+              <h3>{pillar.title}</h3>
+              <p style={{ marginTop: 12 }}>{pillar.text}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -26,13 +26,29 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`nav${solid ? " solid" : ""}`} id="nav">
-      <div className="container nav-inner">
-        <a href="#inicio" className="nav-logo">
-          <Image src={logo} alt="BFORM" height={26} width={30} priority style={{ height: 26, width: "auto" }} />
-          BFORM
-        </a>
-        <nav>
+    <header className={`site-header${solid ? " solid" : ""}${open ? " menu-open" : ""}`} id="nav">
+      <div className="container">
+        <div className="header-top">
+          <a href="#inicio" className="brand" aria-label="BFORM — início">
+            <Image src={logo} alt="BFORM" height={44} width={52} priority style={{ height: 44, width: "auto" }} />
+          </a>
+          <a href={WHATSAPP_URL} className="btn btn-secondary header-cta">
+            Iniciar Experiência
+          </a>
+          <button
+            className="nav-toggle"
+            id="navToggle"
+            aria-label="Abrir menu"
+            aria-expanded={open}
+            aria-controls="navLinks"
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+        <nav aria-label="Principal">
           <ul className={`nav-links${open ? " open" : ""}`} id="navLinks">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
@@ -41,22 +57,13 @@ export default function Header() {
                 </a>
               </li>
             ))}
+            <li className="nav-links-cta">
+              <a href={WHATSAPP_URL} className="btn btn-primary">
+                Iniciar Experiência
+              </a>
+            </li>
           </ul>
         </nav>
-        <a href={WHATSAPP_URL} className="nav-cta">
-          Iniciar Experiência
-        </a>
-        <button
-          className="nav-toggle"
-          id="navToggle"
-          aria-label="Abrir menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
       </div>
     </header>
   );

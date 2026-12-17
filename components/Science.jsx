@@ -17,33 +17,33 @@ const STATS = [
 
 export default function Science() {
   return (
-    <section className="section science" id="experiencia">
-      <div className="container science-grid">
-        <div className="reveal">
-          <div className="eyebrow">Metodologia</div>
-          <h2 style={{ fontSize: "clamp(28px,3.6vw,40px)", marginTop: 18, lineHeight: 1.2 }}>
-            Cada variável do treino é calculada — não estimada.
+    <section className="band science" id="metodologia">
+      <div className="container">
+        <div className="band-head reveal">
+          <span className="label">Metodologia</span>
+          <h2 className="title">
+            Cada variável do treino é calculada <span className="gold">— não estimada.</span>
           </h2>
-          <p style={{ marginTop: 20, color: "var(--muted)", fontSize: 15.5, maxWidth: 460 }}>
+          <p className="lead">
             A metodologia BFORM organiza sobrecarga progressiva, gestão de fadiga e controle de
             volume em um sistema único. O objetivo é obter o máximo resultado utilizando o mínimo
             tempo necessário.
           </p>
-          <div className="science-tags">
-            {TAGS.map((tag) => (
-              <span className="tag" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
         </div>
-        <div className="reveal science-stats">
-          {STATS.map((stat) => (
-            <div className="stat-box" key={stat.label}>
-              <div className="num">{stat.num}</div>
-              <div className="label">{stat.label}</div>
-            </div>
-          ))}
+        <div className="band-body reveal">
+          <ul className="tags">
+            {TAGS.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          <ul className="stats">
+            {STATS.map((stat) => (
+              <li key={stat.label}>
+                <span className="num">{stat.num}</span>
+                <span className="txt">{stat.label}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

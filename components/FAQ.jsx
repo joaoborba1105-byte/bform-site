@@ -29,13 +29,15 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null);
 
   return (
-    <section className="section faq">
+    <section className="band faq">
       <div className="container">
-        <div className="section-head reveal">
-          <div className="eyebrow">Perguntas Frequentes</div>
-          <h2>O que você precisa saber antes de começar.</h2>
+        <div className="band-head reveal">
+          <span className="label">Perguntas Frequentes</span>
+          <h2 className="title">
+            O que você precisa saber <span className="gold">antes de começar.</span>
+          </h2>
         </div>
-        <div className="faq-list reveal">
+        <div className="faq-list band-body reveal">
           {FAQS.map((item, i) => (
             <div className={`faq-item${openIndex === i ? " open" : ""}`} key={item.q}>
               <button
@@ -44,7 +46,7 @@ export default function FAQ() {
                 aria-expanded={openIndex === i}
               >
                 {item.q}
-                <span className="plus">+</span>
+                <span className="plus" aria-hidden="true">+</span>
               </button>
               <div className="faq-a">
                 <p>{item.a}</p>

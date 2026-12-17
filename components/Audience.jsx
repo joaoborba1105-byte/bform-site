@@ -7,27 +7,28 @@ const AUDIENCE = [
 
 export default function Audience() {
   return (
-    <section className="section audience">
-      <div className="container audience-grid">
-        <div className="reveal">
-          <div className="eyebrow">Para Quem é a BFORM</div>
-          <ul className="audience-list" style={{ marginTop: 30 }}>
-            {AUDIENCE.map((item) => (
-              <li key={item.n}>
-                <span>{item.label}</span>
-                <span className="n">{item.n}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="reveal">
-          <p className="audience-note">
-            A BFORM foi desenhada para homens e mulheres que já entendem o valor do próprio
-            tempo — profissionais ocupados, pais e mães, servidores públicos, autônomos e
-            estudantes — e buscam <strong>saúde, estética e performance</strong> sem abrir mão de
-            eficiência. Não é para quem procura um treino genérico — é para quem quer um sistema.
+    <section className="band audience">
+      <div className="container">
+        <div className="band-head reveal">
+          <span className="label">Para Quem é a BFORM</span>
+          <h2 className="title">
+            Não é para quem procura um treino genérico.{" "}
+            <span className="gold">É para quem quer um sistema.</span>
+          </h2>
+          <p className="lead">
+            A BFORM foi desenhada para homens e mulheres que já entendem o valor do próprio tempo —
+            profissionais ocupados, pais e mães, servidores públicos, autônomos e estudantes — e
+            buscam saúde, estética e performance sem abrir mão de eficiência.
           </p>
         </div>
+        <ul className="audience-list band-body">
+          {AUDIENCE.map((item) => (
+            <li className="reveal" key={item.n}>
+              <span className="n">{item.n}</span>
+              <span>{item.label}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

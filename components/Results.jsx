@@ -21,24 +21,27 @@ const RESULTS = [
 
 export default function Results() {
   return (
-    <section className="results" id="resultados">
-      <div className="container reveal" style={{ paddingTop: 70 }}>
-        <div className="section-head" style={{ marginBottom: 0 }}>
-          <div className="eyebrow">Resultados</div>
-          <h2>O que a experiência entrega, em números.</h2>
+    <section className="band results" id="resultados">
+      <div className="container">
+        <div className="band-head reveal">
+          <span className="label">Resultados</span>
+          <h2 className="title">
+            O que a experiência entrega, <span className="gold">em números.</span>
+          </h2>
         </div>
-      </div>
-      <div className="results-grid" style={{ marginTop: 60 }}>
-        {RESULTS.map((r) => (
-          <div className="result-card reveal" key={r.ctx}>
-            <div className="metric">
-              {r.metric}
-              <span>{r.unit}</span>
+        <div className="grid-3 results-grid band-body">
+          {RESULTS.map((r) => (
+            <div className="card reveal" key={r.ctx}>
+              <div className="metric">
+                {r.metric}
+                <span>{r.unit}</span>
+              </div>
+              <span className="ctx">{r.ctx}</span>
+              <span className="card-rule" aria-hidden="true" />
+              <p>{r.desc}</p>
             </div>
-            <div className="desc">{r.desc}</div>
-            <div className="ctx">{r.ctx}</div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

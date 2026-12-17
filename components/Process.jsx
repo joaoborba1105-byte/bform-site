@@ -28,21 +28,23 @@ const STEPS = [
 
 export default function Process() {
   return (
-    <section className="section process">
+    <section className="band process">
       <div className="container">
-        <div className="section-head reveal">
-          <div className="eyebrow">Como Funciona</div>
-          <h2>Um processo em cinco etapas, do diagnóstico à evolução consistente.</h2>
+        <div className="band-head reveal">
+          <span className="label">Como Funciona</span>
+          <h2 className="title">
+            Um processo em cinco etapas, <span className="gold">do diagnóstico à evolução.</span>
+          </h2>
         </div>
-        <div className="process-list">
+        <ol className="steps band-body" style={{ listStyle: "none" }}>
           {STEPS.map((step) => (
-            <div className="process-item reveal" key={step.num}>
-              <span className="process-num">{step.num}</span>
+            <li className="reveal" key={step.num}>
+              <span className="step-num">{step.num}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
