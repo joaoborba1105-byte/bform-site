@@ -800,6 +800,19 @@ h2 .gold,
   color: var(--gold);
 }
 
+/* 5 depoimentos: 3 em cima, 2 centralizados embaixo */
+@media (min-width: 900px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .testimonials-grid > .testimonial {
+    grid-column: span 2;
+  }
+  .testimonials-grid > .testimonial:nth-child(4):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+}
+
 /* ============ SOBRE O COACH (DUAS COLUNAS) ============ */
 .split {
   display: grid;
